@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-05T06:05:50.967609Z",
+  "_captured_run_id": "r_144c1b5c469f4db6a45ea1d94c2d533d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Library A2DATA was created.",
+    "NOTE: The data set A2DATA.ASSIGNMT2A_ED_DATA has 10 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

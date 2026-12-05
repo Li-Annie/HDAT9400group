@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_gp_cleaning",
+  "source_file": "GP Review/Assignment2_GP.sas",
+  "source_blob_sha": "51eeaed401f5c4704b0529a9da9cdcf4b319c8ea",
+  "source_commit": "8d6eddaeb9b294f5a247d255597a18a262861988",
+  "notes": "GP cleaning script; hardcoded libname and %include paths rewritten to ./Assign2A; 10-row mock GP data and a formats stand-in created in autoexec."
+}

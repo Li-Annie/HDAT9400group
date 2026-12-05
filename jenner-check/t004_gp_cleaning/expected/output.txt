@@ -1,0 +1,124 @@
+                                                   The Jenner System              06:05 Saturday, December 5, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                      Data Set Name        ASSIGN2A.ASSIGNMT2A_GP_DATA    Observations          10
+                      Member Type          DATA                           Variables             17
+                      Engine               PARQUET                        Indexes               0
+                      Created              12/05/2026 06:05:45            Deleted Observations  0
+                      Last Modified        12/05/2026 06:05:45            Compressed            NO
+                      Protection                                          Sorted                NO
+                      Data Set Type
+                      Label
+                      Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                               Filename           ././Assign2A/assignmt2a_gp_data.parquet
+                               Release Created    1.5.135
+                               Host Created       LINUX
+                               Inode Number       14867329
+                               Access Permission  rw-r--r--
+                               File Size (bytes)  10463
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                          #    Variable            Type    Len
+
+                                          3    adverse_reaction    Num       8
+                                          4    age                 Num       8
+                                          5    age_start           Num       8
+                                          6    age_stop            Num       8
+                                          7    cob                 Num       8
+                                          8    diast_bp            Num       8
+                                          9    drinks_day          Num       8
+                                         10    ever_smoked         Num       8
+                                         11    GP_last             Num       8
+                                         12    healthcare_card     Num       8
+                                         13    height              Num       8
+                                          2    id                  Num       8
+                                         14    reason              Num       8
+                                          1    sex                 Char      1
+                                         15    smoke_now           Num       8
+                                         16    syst_bp             Num       8
+                                         17    weight              Num       8
+
+
+                                                   The Jenner System              06:05 Saturday, December 5, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               miss    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                                  1           1       50.00             1        50.00
+                                  2           1       50.00             2       100.00
+
+                                                   The Jenner System              06:05 Saturday, December 5, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         adverse_reaction    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                        0           4       66.67             4        66.67
+                                        1           2       33.33             6       100.00
+
+                                                                Cumulative    Cumulative
+                                sex    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                              1       16.67             1        16.67
+                                1             1       16.67             2        33.33
+                                2             1       16.67             3        50.00
+                                F             1       16.67             4        66.67
+                                M             2       33.33             6       100.00
+
+                                                                 Cumulative    Cumulative
+                              reason    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1           3       50.00             3        50.00
+                                   2           2       33.33             5        83.33
+                                   3           1       16.67             6       100.00
+
+                                                                   Cumulative    Cumulative
+                             smoke_now    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     0           5       83.33             5        83.33
+                                     1           1       16.67             6       100.00
+
+                                                                    Cumulative    Cumulative
+                            ever_smoked    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0           2       33.33             2        33.33
+                                      1           4       66.67             6       100.00
+
+                                                                      Cumulative    Cumulative
+                          healthcare_card    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0           1       16.67             1        16.67
+                                        1           5       83.33             6       100.00
+
+                                                                Cumulative    Cumulative
+                                cob    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                  1           4       66.67             4        66.67
+                                  2           2       33.33             6       100.00
+
+                                                   The Jenner System              06:05 Saturday, December 5, 2026     4
+
+                                                 The SUMMARY Procedure
+
+       Variable      N         Minimum       25th Pctl            Mean       75th Pctl         Maximum    N Miss
+       ---------------------------------------------------------------------------------------------------------
+       age           6      29.0000000      33.0000000      45.8333333      55.0000000      61.0000000         0
+       age_start     4      17.0000000      17.5000000      20.0000000      22.5000000      25.0000000         2
+       age_stop      4      30.0000000      35.0000000     278.5000000     522.0000000     999.0000000         2
+       diast_bp      6      70.0000000      75.0000000      81.3333333      88.0000000      90.0000000         0
+       drinks_day    6       0.0000000       1.0000000     167.8333333       3.0000000     999.0000000         0
+       height        6     160.0000000     168.0000000     170.8333333     175.0000000     180.0000000         0
+       weight        6      62.0000000      70.0000000      75.0000000      80.0000000      85.0000000         0
+       syst_bp       6     110.0000000     118.0000000     125.5000000     135.0000000     140.0000000         0
+       ---------------------------------------------------------------------------------------------------------
+

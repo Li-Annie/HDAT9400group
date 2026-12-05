@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          options dlcreatedir;
+5          libname a2data "./a2data";
+NOTE: Library A2DATA was created.
+NOTE: Library A2DATA assigned path=./a2data.
+6          data a2data.assignmt2a_ed_data;
+7            length dx1-dx5 $ 6;
+8            input id age_ed cob_ed ed_admission : date9. ed_separation : date9. health_insurance interpreter separation_mode sex_ed triage_category dx1 $ dx2 $ dx3 $ dx4 $ dx5 $;
+9            format ed_admission ed_separation date9.;
+10           datalines;
+21         ;
+22         run;
+NOTE: DATA A2DATA.ASSIGNMT2A_ED_DATA
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set A2DATA.ASSIGNMT2A_ED_DATA has 10 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24
+25         /**************************************************************
+26         * Project: 	HDAT9400 - Management and curation of health data
+27         * Purpose:	Data Validation
+28         * Inputs: 	assignmt2a_ed_data.sas7bdat
+29         * Author:	Annie Li
+30         * Date:		15th Oct 2022
+31         * Last modified: 15th Oct 2022
+32         **************************************************************/
+33
+34         /* Checking the variables in the dataset against the EDA data dictionary */
+35         proc contents data=a2data.assignmt2a_ed_data;
+36         run;
+NOTE: PROC CONTENTS data=A2DATA.ASSIGNMT2A_ED_DATA
+
+37
+38
+39         /* Checking the whether the variables exceeded the maximum and minimum
+40         values specified in the EDA data dictionary */
+41         proc univariate data=a2data.assignmt2a_ed_data;
+42         var separation_mode triage_category health_insurance interpreter sex_ed cob_ed age_ed;
+43         run;
+NOTE: PROC UNIVARIATE
+44
+45         /* Checking what levels are in the cob_ed variable in the ED dataset. */
+46         proc freq data=a2data.assignmt2a_ed_data;
+47         table cob_ed / missing;
+48         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+49
+50         /* Checking which numeric variables has missing values */
+51         proc means data=a2data.assignmt2a_ed_data min max nmiss;
+52         var age_ed cob_ed ed_admission ed_separation health_insurance id interpreter separation_mode sex_ed triage_category;
+53         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+54
+55
+56         /* Checking percentage of missing values */
+57         proc freq data=a2data.assignmt2a_ed_data;
+58         tables sex_ed cob_ed health_insurance interpreter/ missing;
+59         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+60
+61
+62
+63

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-05T06:05:47.503886Z",
+  "_captured_run_id": "r_c072f51f357d4fcf884bbfe24667c564",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Library ASSIGN2A was created.",
+    "NOTE: The data set ASSIGN2A.ASSIGNMT2A_GP_DATA has 10 observations and 17 variables.",
+    "NOTE: There were 10 observations read from the data set ASSIGN2A.ASSIGNMT2A_GP_DATA.",
+    "NOTE: 1 duplicate observations were output to DUPOUT dataset."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

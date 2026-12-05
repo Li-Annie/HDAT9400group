@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_formats",
+  "source_file": "assignmt2a_formats.sas",
+  "source_blob_sha": "ec7f5eabf3c54bd6816817571fb40229b8cdec5f",
+  "source_commit": "8d6eddaeb9b294f5a247d255597a18a262861988",
+  "notes": "Project's PROC FORMAT definitions, unmodified; no data needed."
+}
