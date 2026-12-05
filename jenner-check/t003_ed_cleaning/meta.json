@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_ed_cleaning",
+  "source_file": "ED Review/2.DataCleaning (1).sas",
+  "source_blob_sha": "f16b726f5c0652a697d1bed0e243d3b52401e6ba",
+  "source_commit": "8d6eddaeb9b294f5a247d255597a18a262861988",
+  "notes": "ED data cleaning script (dedup, missing flags, cob_ed 3-level format), unmodified; 10-row mock ED data with a complete and a partial duplicate; libnames set to relative dirs in autoexec."
+}

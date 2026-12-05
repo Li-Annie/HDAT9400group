@@ -1,0 +1,149 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          options dlcreatedir;
+5          libname a2data "./a2data";
+NOTE: Library A2DATA was created.
+NOTE: Library A2DATA assigned path=./a2data.
+6          data a2data.assignmt2a_ed_data;
+7            length dx1-dx5 $ 6;
+8            input id age_ed cob_ed ed_admission : date9. ed_separation : date9. health_insurance interpreter separation_mode sex_ed triage_category dx1 $ dx2 $ dx3 $ dx4 $ dx5 $;
+9            format ed_admission ed_separation date9.;
+10           datalines;
+21         ;
+22         run;
+NOTE: DATA A2DATA.ASSIGNMT2A_ED_DATA
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set A2DATA.ASSIGNMT2A_ED_DATA has 10 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24         libname a2code "./a2code";
+NOTE: Library A2CODE was created.
+NOTE: Library A2CODE assigned path=./a2code.
+25         libname a2clean "./a2clean";
+NOTE: Library A2CLEAN was created.
+NOTE: Library A2CLEAN assigned path=./a2clean.
+26         options nofmterr;
+27
+28         /**************************************************************
+29         * Project: 	HDAT9400 - Management and curation of health data
+30         * Purpose:	Data Cleaning
+31         * Inputs: 	assignmt2a_ed_data.sas7bdat
+32         * Outputs:
+33         * Author:	Annie Li
+34         * Date:		15th Oct 2022
+35         * Last modified: 15th Oct 2022
+36         **************************************************************/
+37
+38
+39         /* Checking for complete duplicates in the ED dataset
+40         through sorting by unique person ID*/
+41         proc sort data = a2data.assignmt2a_ed_data nodupkey out= a2code.edversion1 dupout=a2code.edcompletedup;
+42         by _ALL_;
+43         run;
+NOTE: PROC SORT data=A2DATA.ASSIGNMT2A_ED_DATA
+
+NOTE: There were 10 observations read from the data set A2DATA.ASSIGNMT2A_ED_DATA.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set A2CODE.EDVERSION1 has 9 observations and 15 variables.
+NOTE: PROC SORT statement used.
+44
+45
+46         /* Checking for partial duplicates in the edversion1 dataset in the a2code library  */
+47         /* using flagging.  */
+48         data a2code.edversion1;
+49         set a2code.edversion1;
+50         if cob_ed =. then flag1 = 1;
+51         if dx1 ='.' then flag2 = 1;
+52         if dx2 ='.' then flag3 = 1;
+53         if dx3 ='.' then flag4 = 1;
+54         if dx4 ='.' then flag5 = 1;
+55         if dx5 ='.' then flag6 = 1;
+56         if health_insurance =. then flag7 =1;
+57         if interpreter =. then flag8 =1;
+58         if sex_ed =. then flag9 =1;
+59         nmiss = sum(flag1, flag2, flag3, flag4, flag5, flag6, flag7, flag8, flag9);
+60         run;
+NOTE: DATA A2CODE.EDVERSION1
+
+
+NOTE: There were 9 observations read from the data set A2CODE.EDVERSION1.
+NOTE: The data set A2CODE.EDVERSION1 has 9 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62
+63         proc sort data=a2code.edversion1 nodupkey out=a2code.cleaned dupout=a2code.dup;
+64         by id cob_ed ed_admission nmiss;
+65         run;
+NOTE: PROC SORT data=A2CODE.EDVERSION1
+
+NOTE: There were 9 observations read from the data set A2CODE.EDVERSION1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set A2CODE.CLEANED has 9 observations and 25 variables.
+NOTE: PROC SORT statement used.
+66
+67         /* Check whether there is pattern of missing data by month */
+68         /* Created ad_month and sep_month variable for ED admission date
+69         and ED separation date based on the month of ED admission and ED separation. */
+70         data a2code.cleaned;
+71         set a2code.cleaned;
+72         ad_month = month(ed_admission);
+73         sep_month = month(ed_separation);
+74         run;
+NOTE: DATA A2CODE.CLEANED
+
+
+NOTE: There were 9 observations read from the data set A2CODE.CLEANED.
+NOTE: The data set A2CODE.CLEANED has 9 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+75
+76
+77         proc freq data=a2code.cleaned;
+78         table ad_month*cob_ed/nocol norow nopercent missing;
+79         table ad_month*health_insurance/nocol norow nopercent missing;
+80         table ad_month*interpreter/nocol norow nopercent missing;
+81         table ad_month*sex_ed/nocol norow nopercent missing;
+82         table sep_month*cob_ed/nocol norow nopercent missing;
+83         table sep_month*health_insurance/nocol norow nopercent missing;
+84         table sep_month*interpreter/nocol norow nopercent missing;
+85         table sep_month*sex_ed/nocol norow nopercent missing;
+86         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+87
+88         /* Change the format of the cob_ed from 2 levels to 3 levels */
+89         proc format;
+90         value fcob_ed
+91         1 = 1
+92         2 = 2
+93         99 = 3;
+94         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT fcob_ed defined (3 ranges).
+95
+96         /* Final copy of cleaned dataset without duplicate and using new format for cob_ed */
+97         data a2clean.tidy;
+98         set a2code.cleaned (drop = ad_month sep_month);
+99         format cob_ed fcob_ed.;
+100        run;
+NOTE: DATA A2CLEAN.TIDY
+
+
+NOTE: There were 9 observations read from the data set A2CODE.CLEANED.
+NOTE: The data set A2CLEAN.TIDY has 9 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102

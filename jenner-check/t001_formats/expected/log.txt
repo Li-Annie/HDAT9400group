@@ -1,0 +1,41 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          /* Formats for Assignment 2A */
+6
+7          proc format;
+8          	value sexf
+9          		1 = 'Male'
+10         		2 = 'Female'
+11         	;
+12         	value cobf
+13         		1 = 'Australia'
+14         		2 = 'Overseas'
+15         	;
+16         	value ynf
+17         		1 = 'Yes'
+18         		0 = 'No'
+19         		;
+20         	value triagef
+21         	 	1 = 'Resuscitation'
+22         		2 = 'Emergency'
+23         		3 = 'Urgent'
+24         		4 = 'Semi urgent'
+25         		5 = 'Non urgent'
+26         	;
+27         	value sepmodef
+28         		1 = 'Admitted to hospital'
+29         		2 = 'Departed ED'
+30         		3 = 'Died in ED'
+31         		4 = 'Dead on arrival'
+32         	;
+33         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT sexf defined (2 ranges).
+NOTE: FORMAT cobf defined (2 ranges).
+NOTE: FORMAT ynf defined (2 ranges).
+NOTE: FORMAT triagef defined (5 ranges).
+NOTE: FORMAT sepmodef defined (4 ranges).

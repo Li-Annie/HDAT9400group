@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ed_validation",
+  "source_file": "ED Review/1.DataValidation (1).sas",
+  "source_blob_sha": "553f960601632c4c11ba451c8974f689c7292cf7",
+  "source_commit": "8d6eddaeb9b294f5a247d255597a18a262861988",
+  "notes": "ED data validation script, unmodified; ED dataset replaced by a 10-row inline mock in autoexec, libname pointed at ./a2data."
+}

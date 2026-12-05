@@ -1,0 +1,189 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          options dlcreatedir;
+5          libname Assign2A "./Assign2A";
+NOTE: Library ASSIGN2A was created.
+NOTE: Library ASSIGN2A assigned path=./Assign2A.
+6
+7          /* stand-in for the project's assignmt2a_formats.sas, which the script %includes */
+8          filename fmts "./Assign2A/assignmt2a_formats.sas";
+NOTE: Fileref FMTS assigned to ./Assign2A/assignmt2a_formats.sas.
+9          data _null_;
+10           file fmts;
+11           put 'proc format;';
+12           put '  value sexf 1 = "Male" 2 = "Female";';
+13           put '  value ynf 1 = "Yes" 0 = "No";';
+14           put 'run;';
+15         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref fmts (/tmp/work/r_c072f51f357d4fcf884bbfe24667c564/Assign2A/assignmt2a_formats.sas)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         /* small stand-in for assignmt2a_gp_data */
+18         data Assign2A.assignmt2a_gp_data;
+19           length sex $ 1;
+20           input id adverse_reaction age age_start age_stop cob diast_bp drinks_day ever_smoked GP_last healthcare_card height reason sex $ smoke_now syst_bp weight;
+21           datalines;
+32         ;
+33         run;
+NOTE: DATA ASSIGN2A.ASSIGNMT2A_GP_DATA
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set ASSIGN2A.ASSIGNMT2A_GP_DATA has 10 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         /* Assignment 2 GP dataset     */
+36         /* Sean DB                     */
+37         /* 13/10/2022                  */
+38
+39         libname Assign2A './Assign2A';
+NOTE: Library ASSIGN2A assigned path=./Assign2A.
+40
+41         %include "./Assign2A/assignmt2a_formats.sas";
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT sexf defined (2 ranges).
+NOTE: FORMAT ynf defined (2 ranges).
+46
+47         /* View the contents of the GP dataset and look at variables */
+48         proc contents data=Assign2A.assignmt2a_gp_data;
+49         run;
+NOTE: PROC CONTENTS data=ASSIGN2A.ASSIGNMT2A_GP_DATA
+
+50
+51         /*Look for exact matches accross all the variables, not just ID, 11 found and removed */
+52         proc sort data=Assign2A.assignmt2a_gp_data out=no_dup nodupkey dupout=no_dup2;
+53         by _all_;
+54         run;
+NOTE: PROC SORT data=ASSIGN2A.ASSIGNMT2A_GP_DATA
+
+NOTE: There were 10 observations read from the data set ASSIGN2A.ASSIGNMT2A_GP_DATA.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.NO_DUP has 9 observations and 17 variables.
+NOTE: PROC SORT statement used.
+55
+56
+57         /*Look for duplicate IDs, each Id should be unique */
+58         proc sort data=work.no_dup out=no_par nodupkey dupout=no_par2;
+59         by ID;
+60         run;
+NOTE: PROC SORT data=WORK.NO_DUP
+
+NOTE: There were 9 observations read from the data set WORK.NO_DUP.
+NOTE: 2 duplicate observations were output to DUPOUT dataset.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set WORK.NO_PAR has 7 observations and 17 variables.
+NOTE: PROC SORT statement used.
+61
+62         data work.missing;
+63         set work.no_dup;
+64         miss = cmiss(adverse_reaction, age, age_start, age_stop, cob, diast_bp,
+65         drinks_day, ever_smoked, GP_last, healthcare_card,
+66         height, reason, sex, smoke_now, syst_bp, weight);
+67         run;
+NOTE: DATA WORK.MISSING
+
+
+NOTE: There were 9 observations read from the data set WORK.NO_DUP.
+NOTE: The data set WORK.MISSING has 9 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68
+69         proc sort data=work.missing; by ID miss; run;
+NOTE: PROC SORT data=WORK.MISSING
+
+NOTE: There were 9 observations read from the data set WORK.MISSING.
+NOTE: The data set WORK.MISSING has 9 observations and 18 variables.
+NOTE: PROC SORT statement used.
+70
+71         proc sort data=work.missing out=no_par nodupkey dupout=no_par2;
+72         by ID;
+73         run;
+NOTE: PROC SORT data=WORK.MISSING
+
+NOTE: There were 9 observations read from the data set WORK.MISSING.
+NOTE: 2 duplicate observations were output to DUPOUT dataset.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set WORK.NO_PAR has 7 observations and 18 variables.
+NOTE: PROC SORT statement used.
+74
+75         /*assess the freqeuncy of missing data values for the removed duplicates */
+76         proc freq data=work.no_par2;
+77         table miss;
+78         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+79
+80         /* remove final 6 observations where no pattern is evident*/
+81         data Assign2A.no_duplicates;
+82         	set no_par;
+83         	if ID = 152 or ID = 243 or ID = 2897
+84         	then delete;
+85         run;
+NOTE: DATA ASSIGN2A.NO_DUPLICATES
+
+
+NOTE: There were 7 observations read from the data set WORK.NO_PAR.
+NOTE: The data set ASSIGN2A.NO_DUPLICATES has 6 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         *----------------------------------------------------------------;
+88         /*Calcualte frequencies for categorical variables and summary stats for continuous */
+89         proc freq data=Assign2A.no_duplicates;
+90         table adverse_reaction sex reason smoke_now ever_smoked healthcare_card cob/ missing;
+91         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+92
+93         proc summary n min p25 mean p75 max nmiss print;
+94         var  age age_start age_stop diast_bp drinks_day height weight syst_bp ;
+95         run;
+NOTE: PROC SUMMARY
+NOTE: PROC SUMMARY statement used.
+96
+97
+98         *Start thinking about cross tabulations and the creation of new variables for things like BMI;
+99
+100        data Assign2A.no_duplicates;
+101        	set Assign2A.no_duplicates;
+102        if sex= '.'
+103        then delete;
+104        run;
+NOTE: DATA ASSIGN2A.NO_DUPLICATES
+
+
+NOTE: There were 6 observations read from the data set ASSIGN2A.NO_DUPLICATES.
+NOTE: The data set ASSIGN2A.NO_DUPLICATES has 6 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
